@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f5f7f4;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blurred-page {
+  filter: blur(2px) brightness(0.62);
+  transform: scale(1.006);
+  transform-origin: top center;
+}
+
+.product-scene {
+  position: relative;
+  height: 540px;
+  width: min(90vw, 390px);
+}
+
+.atmosphere-dot {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.46), rgb(255 255 255 / 0.05) 62%, transparent 70%);
+  filter: blur(2px);
+  opacity: 0.62;
+}
+
+.aloe-leaf {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  height: 132px;
+  width: 34px;
+  transform-origin: bottom center;
+  border-radius: 999px 999px 12px 12px;
+  background: linear-gradient(90deg, #155f3d 0%, #55b65e 48%, #1e7d48 100%);
+  box-shadow: inset 7px 0 14px rgb(255 255 255 / 0.15);
+}
+
+.bottle-body {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  z-index: 15;
+  height: 392px;
+  width: 188px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border-radius: 92px 92px 48px 48px;
+  background: linear-gradient(90deg, #120503 0%, #2b0d04 19%, #7a3515 48%, #3b1308 73%, #150504 100%);
+  box-shadow:
+    inset 16px 0 30px rgb(255 255 255 / 0.09),
+    inset -28px 0 34px rgb(0 0 0 / 0.34),
+    0 34px 62px rgb(0 0 0 / 0.38);
+}
+
+.bottle-body::before {
+  position: absolute;
+  inset: 18px 20px auto;
+  height: 18px;
+  content: "";
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.bottle-label {
+  position: absolute;
+  right: 7%;
+  bottom: 78px;
+  left: 7%;
+  z-index: 2;
+  height: 190px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #d8f3f5 0%, #9ddbe2 47%, #a5dadd 100%);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.2);
+}
+
+.bottle-label::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.22) 45%, transparent 68%);
+  transform: translateX(-120%);
+  animation: label-sheen 6s ease-in-out infinite;
+}
+
+.cookie-modal {
+  animation: modal-rise 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-bottle-float {
+  animation: bottle-float 7s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: drift-slow 12s ease-in-out infinite;
+}
+
+.animate-drift-medium {
+  animation: drift-medium 9s ease-in-out infinite;
+}
+
+@keyframes bottle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes drift-medium {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(0.94);
+  }
+}
+
+@keyframes label-sheen {
+  0%,
+  54% {
+    transform: translateX(-120%);
+  }
+
+  72%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 640px) {
+  .product-scene {
+    height: 620px;
+    width: min(90vw, 450px);
+  }
+
+  .bottle-body {
+    bottom: 64px;
+    height: 430px;
+    width: 210px;
+  }
+
+  .bottle-label {
+    bottom: 88px;
+    height: 204px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
